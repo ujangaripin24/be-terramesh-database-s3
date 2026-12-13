@@ -1,0 +1,59 @@
+services:
+  terramesh-auth-db:
+    image: postgres:17
+    container_name: terramesh-auth-db
+    restart: always
+    environment:
+      POSTGRES_DB: ${AUTH_POSTGRES_DB}
+      POSTGRES_USER: ${AUTH_POSTGRES_USER}
+      POSTGRES_PASSWORD: ${AUTH_POSTGRES_PASSWORD}
+    ports:
+      - "9500:5432"
+    volumes:
+      - terramesh-auth-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${AUTH_POSTGRES_USER} -d ${AUTH_POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  terramesh-user-db:
+    image: postgres:17
+    container_name: terramesh-user-db
+    restart: always
+    environment:
+      POSTGRES_DB: ${USER_POSTGRES_DB}
+      POSTGRES_USER: ${USER_POSTGRES_USER}
+      POSTGRES_PASSWORD: ${USER_POSTGRES_PASSWORD}
+    ports:
+      - "9600:5432"
+    volumes:
+      - terramesh-user-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${USER_POSTGRES_USER} -d ${USER_POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  terramesh-gis-db:
+    image: postgis/postgis:17-master
+    container_name: terramesh-gis-db
+    restart: always
+    environment:
+      POSTGRES_DB: ${GIS_POSTGRES_DB}
+      POSTGRES_USER: ${GIS_POSTGRES_USER}
+      POSTGRES_PASSWORD: ${GIS_POSTGRES_PASSWORD}
+    ports:
+      - "9700:5432"
+    volumes:
+      - terramesh-gis-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${GIS_POSTGRES_USER} -d ${GIS_POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  terramesh-auth-db-data:
+  terramesh-user-db-data:
+  terramesh-gis-db-data:
