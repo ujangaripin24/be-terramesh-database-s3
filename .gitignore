@@ -46,3 +46,10 @@ logs/
 *.swo
 .DS_Store
 Thumbs.db
+
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+crash.log
+*.tfvars
+override.tf
